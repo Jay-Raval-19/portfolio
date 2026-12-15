@@ -60,7 +60,7 @@ const papers: Paper[] = [
     glyph: '◼ ◻ ◼ ◻ ◼ ◻',
     image: '/images/papers/paper-03.jpg',
     description:
-      'Extended Game-of-Life style automata are minimal models of how complex collective behavior emerges from simple local rules. Predicting where they cross a phase transition would mean anticipating when such a system tips from order into disorder before it happens.'
+      'Game-of-Life style automata show how rich, unpredictable behavior can come out of a few simple local rules. Knowing ahead of time where one crosses a phase transition would tell us when a system is about to tip from order into disorder, without having to run it to find out.'
   },
   {
     num: '§ 04',
