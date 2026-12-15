@@ -130,7 +130,8 @@ export default function About() {
                 and <span className="text-[var(--fg)]">complex systems</span>.
               </p>
               <p>
-                Recently: four papers (one accepted at ACL Findings 2026), a
+                Recently: four papers (two accepted, at ACL Findings 2026 and
+                the International Journal of Bifurcation and Chaos), a
                 summer at an AI startup building India&apos;s first B2B
                 chemical sourcing platform, and a handful of side projects
                 spanning blockchains, CDNs, and AES internals.

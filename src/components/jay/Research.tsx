@@ -51,16 +51,16 @@ const papers: Paper[] = [
   {
     num: '§ 03',
     title: 'Is it possible to predict phase transition in cellular automata?',
-    authors: 'Jay Raval · Aarya Parekh · Sumit Adak · Souvik Roy',
-    venue: 'Chaos, Solitons & Fractals',
-    status: 'under review',
-    statusTone: 'review',
+    authors: 'Jay Raval · Souvik Roy',
+    venue: 'International Journal of Bifurcation and Chaos',
+    status: 'accepted',
+    statusTone: 'accept',
     keywords: ['Cellular Automata', 'Phase Transition', 'ML', 'Game of Life'],
     gradient: 'from-cyan-500 via-teal-500 to-emerald-600',
     glyph: '◼ ◻ ◼ ◻ ◼ ◻',
     image: '/images/papers/paper-03.jpg',
     description:
-      'ML-based pattern classifiers (CatBoost, XGBoost, SVM) predict phase transitions in extended Game-of-Life rules under α, stochastic, and temporal perturbations.'
+      'Extended Game-of-Life style automata are minimal models of how complex collective behavior emerges from simple local rules. Predicting where they cross a phase transition would mean anticipating when such a system tips from order into disorder before it happens.'
   },
   {
     num: '§ 04',
