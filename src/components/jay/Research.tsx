@@ -10,7 +10,7 @@ type Paper = {
   authors: string;
   venue: string;
   status: string;
-  statusTone: 'accept' | 'review' | 'revision';
+  statusTone: 'accept' | 'review' | 'revision' | 'neutral';
   keywords: string[];
   gradient: string;
   glyph: string;
@@ -21,20 +21,6 @@ type Paper = {
 const papers: Paper[] = [
   {
     num: '§ 01',
-    title: 'Testing the Limits of Large Language Models on Regular Languages',
-    authors: 'Jay Raval · Shlok Shelat · Souvik Roy · Manas Gaur',
-    venue: 'EMNLP 2026',
-    status: 'under review',
-    statusTone: 'review',
-    keywords: ['LLMs', 'Regular Languages', 'DFA', 'Symbolic Reasoning'],
-    gradient: 'from-blue-500 via-indigo-500 to-violet-600',
-    glyph: '(a|b)*a(a|b)(a|b)',
-    image: '/images/papers/paper-01.jpg',
-    description:
-      'A staged diagnostic framework exposing eleven systematic failure modes in LLM symbolic reasoning on regular languages, across GPT-5.2, Grok-4.1, Gemini-2.5 and Qwen2.5.'
-  },
-  {
-    num: '§ 02',
     title:
       'Beyond Memorization: Testing LLM Reasoning on Unseen Theory of Computation Tasks',
     authors: 'Shlok Shelat · Jay Raval · Souvik Roy · Manas Gaur',
@@ -49,7 +35,7 @@ const papers: Paper[] = [
       'DFA construction benchmark showing LLM success on Theory of Computation reflects memorization, not compositional reasoning, 30–64% accuracy drops on unseen problems.'
   },
   {
-    num: '§ 03',
+    num: '§ 02',
     title: 'Is it possible to predict phase transition in cellular automata?',
     authors: 'Jay Raval · Souvik Roy',
     venue: 'International Journal of Bifurcation and Chaos',
@@ -61,6 +47,20 @@ const papers: Paper[] = [
     image: '/images/papers/paper-03.jpg',
     description:
       'Game-of-Life style automata show how rich, unpredictable behavior can come out of a few simple local rules. Knowing ahead of time where one crosses a phase transition would tell us when a system is about to tip from order into disorder, without having to run it to find out.'
+  },
+  {
+    num: '§ 03',
+    title: 'Testing the Limits of Large Language Models on Regular Languages',
+    authors: 'Jay Raval · Shlok Shelat · Souvik Roy · Manas Gaur',
+    venue: 'Manuscript',
+    status: 'not submitted',
+    statusTone: 'neutral',
+    keywords: ['LLMs', 'Regular Languages', 'DFA', 'Symbolic Reasoning'],
+    gradient: 'from-blue-500 via-indigo-500 to-violet-600',
+    glyph: '(a|b)*a(a|b)(a|b)',
+    image: '/images/papers/paper-01.jpg',
+    description:
+      'A staged diagnostic framework exposing eleven systematic failure modes in LLM symbolic reasoning on regular languages, across GPT-5.2, Grok-4.1, Gemini-2.5 and Qwen2.5.'
   },
   {
     num: '§ 04',
@@ -81,7 +81,8 @@ const papers: Paper[] = [
 const toneClass: Record<Paper['statusTone'], string> = {
   accept: 'text-emerald-500 border-emerald-500/30',
   review: 'text-amber-500 border-amber-500/30',
-  revision: 'text-orange-500 border-orange-500/30'
+  revision: 'text-orange-500 border-orange-500/30',
+  neutral: 'text-slate-400 border-slate-400/30'
 };
 
 export default function Research() {
