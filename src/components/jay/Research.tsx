@@ -53,7 +53,7 @@ const papers: Paper[] = [
     title: 'Testing the Limits of Large Language Models on Regular Languages',
     authors: 'Jay Raval · Shlok Shelat · Souvik Roy · Manas Gaur',
     venue: 'Manuscript',
-    status: 'not submitted',
+    status: 'preprint',
     statusTone: 'neutral',
     keywords: ['LLMs', 'Regular Languages', 'DFA', 'Symbolic Reasoning'],
     gradient: 'from-blue-500 via-indigo-500 to-violet-600',

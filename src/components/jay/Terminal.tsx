@@ -21,7 +21,7 @@ type Line = { kind: 'in' | 'out' | 'accent' | 'art'; text: string };
 const PAPERS = [
   'Beyond Memorization: LLM Reasoning on Unseen ToC Tasks - ACL Findings 2026 (accepted)',
   'Predicting Phase Transition in Cellular Automata - International Journal of Bifurcation and Chaos (accepted)',
-  'Testing the Limits of LLMs on Regular Languages - manuscript (not submitted)',
+  'Testing the Limits of LLMs on Regular Languages - manuscript (preprint)',
   'Understanding the Game of Collaboration through H-Index - (under revision)'
 ];
 

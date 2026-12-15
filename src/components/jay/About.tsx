@@ -108,7 +108,7 @@ export default function About() {
             >
               I like{' '}
               <span className="italic text-[var(--accent)]">hard</span>{' '}
-              problems - the kind that need equal parts proof and code.
+              problems, especially ones that need both math and code.
             </motion.h2>
 
             {/* Bio essay */}
@@ -119,26 +119,23 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <p>
-                I&apos;m a CS graduate from{' '}
-                <span className="text-[var(--fg)]">Ahmedabad University</span>,
-                now pursuing my MS in Computer Science at{' '}
-                <span className="text-[var(--fg)]">Rutgers University</span>.
-                Most of what I do
-                lives at the intersection of{' '}
-                <span className="text-[var(--fg)]">formal reasoning</span>,{' '}
-                <span className="text-[var(--fg)]">large language models</span>,
-                and <span className="text-[var(--fg)]">complex systems</span>.
+                I did my BTech in Computer Science at{' '}
+                <span className="text-[var(--fg)]">Ahmedabad University</span>{' '}
+                and I&apos;m now doing my MS at{' '}
+                <span className="text-[var(--fg)]">Rutgers</span>. My research
+                so far has been mostly about how language models handle formal
+                languages and automata, with some work on cellular automata
+                and graphs along the way.
               </p>
               <p>
-                Recently: four papers (two accepted, at ACL Findings 2026 and
-                the International Journal of Bifurcation and Chaos), a
-                summer at an AI startup building India&apos;s first B2B
-                chemical sourcing platform, and a handful of side projects
-                spanning blockchains, CDNs, and AES internals.
+                That has turned into four papers, two of them accepted (ACL
+                Findings 2026 and the International Journal of Bifurcation and
+                Chaos). In summer 2025 I interned at Sourceasy.ai, automating
+                chemical procurement in Ahmedabad, my home city.
               </p>
               <p>
-                I still believe the best way to understand something is to
-                break it, rebuild it, and write down what changed.
+                If you have an interesting problem you&apos;d like to work on
+                or solve, feel free to reach out.
               </p>
             </motion.div>
 
