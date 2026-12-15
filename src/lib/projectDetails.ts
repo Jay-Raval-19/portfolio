@@ -44,14 +44,14 @@ export type ProjectDetail = {
 export const projectDetails: Record<string, ProjectDetail> = {
   'spectral-index-eo': {
     slug: 'spectral-index-eo',
-    title: 'Spectral Index - EO Model',
+    title: 'Testing Whether Earth Observation Foundation Models Compute Spectral Indices',
     tagline:
-      'Do Earth-observation foundation models compute spectral indices, or only make them linearly decodable? A pre-registered test across all 15 band-pair ratios and six Prithvi-EO-2.0 variants.',
+      'Do geospatial foundation models learn spectral-index computations during pretraining, or only retain information from which they can be recovered? Controlled spectral interventions, neuron-level analysis and ablations of Prithvi-EO-2.0.',
     role: 'Research · Interpretability · Massive Data Mining',
-    date: 'Sep - Oct 2026',
+    date: 'Sep - Dec 2026',
     theme: 'emerald',
     overview:
-      'Spectral indices like NDVI, NDWI and NBR are normalized differences of two satellite bands, and a linear probe can read them out of Earth-observation foundation models. That shows the information is present, not that the model computes anything with it. This project tests it with an exact property of ratios, applied to every one of the 15 band pairs (seven with standard names, eight without), across six Prithvi-EO-2.0 variants, with untrained copies and known-answer models as baselines and every threshold committed to version control before the results existed.',
+      'Controlled spectral interventions, neuron-level analysis and ablations of Prithvi-EO-2.0. The page is rendered by SpecPage.',
     tags: [
       'PyTorch',
       'Prithvi-EO-2.0',
@@ -60,158 +60,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
       'Pre-registration',
       'HLS Imagery'
     ],
-    stats: [
-      { label: 'Band-pair ratios tested', value: '15' },
-      { label: 'Prithvi variants', value: '6' },
-      { label: 'Layer-pair evaluations', value: '1,590' },
-      { label: 'Model-pair cells present', value: '89 / 90' },
-      { label: 'HLS tiles processed', value: '11,274' },
-      { label: 'Global sites', value: '100' },
-      { label: 'Cluster GPU jobs', value: '120+' },
-      { label: 'Thresholds tuned post hoc', value: '0' }
-    ],
-    sections: [
-      {
-        heading: 'Decodability is not computation',
-        body: 'The usual evidence that a model "knows" an index is a linear probe that predicts it. But spectral bands co-vary strongly in natural scenes, and randomly initialised copies of the same network can support probe readouts too. A good probe score says the information is present, not that training put a ratio computation into the network. The practical stake: a model that computes an index should stay stable when brightness changes (haze, sun angle, season), while one that merely carries correlated information guarantees nothing.',
-        images: [
-          {
-            src: '/images/projects/spectral-index-eo/fig2_decodability.png',
-            alt: 'Held-out R² versus ratio residual for probe readouts',
-            caption:
-              'Every probe readout by held-out R² against ratio residual. Untrained copies (grey) are often as decodable as trained ones but are never ratio-type; planted controls (orange) sit at low residual.',
-            plate: true
-          }
-        ]
-      },
-      {
-        heading: 'A test from the algebra of ratios',
-        body: 'A normalized difference (a-b)/(a+b) is unchanged when both bands are scaled by the same factor. So instead of reading weights, the test nudges the input bands and watches how a feature responds. Each band is scaled up and down by a small log step in reflectance space, before the model\'s input normalisation, and the response is measured by central differences. A true ratio responds to its two bands with equal and opposite strength, so its log-elasticities sum to zero.',
-        bullets: [
-          'Residual: how far the response is from a perfect ratio (0 for an exact ratio, 1 for nothing like one)',
-          'Direction: whether it responds to the right two bands with the right signs, scored against 22 templates (15 pairs, 6 single bands, brightness)',
-          'Margin: how clearly the intended pair beats the runner-up pair',
-          'Magnitude: a noise floor, so near-dead features cannot look ratio-like by chance'
-        ],
-        images: [
-          {
-            src: '/images/projects/spectral-index-eo/invariance.jpg',
-            alt: 'A real Iowa cropland scene at three brightness levels, with NDVI and NIR minus Red below each',
-            caption:
-              'The premise, on a real HLS scene. Scaling every band leaves NDVI identical to four decimal places (0.8398 in all three columns) while a plain band difference moves with the light, from 0.286 to 0.573. That exact cancellation is the signature the battery hunts for inside the model.',
-            plate: true
-          },
-          {
-            src: '/images/projects/spectral-index-eo/fig1_fingerprints.png',
-            alt: 'Elasticity fingerprints of exact ratios, a band difference and brightness',
-            caption:
-              'Ratios put equal and opposite weight on their two bands and sum to zero; a band difference and brightness respond to overall scale.',
-            plate: true
-          }
-        ]
-      },
-      {
-        heading: 'Validating the instrument first',
-        body: 'A negative result only means something if the test could have returned a positive, so the battery is checked before it touches Prithvi.',
-        bullets: [
-          'Formula check: all 15 exact normalized differences detected at every perturbation size, named and unnamed pairs scoring identically; decoys (single bands, brightness, NIR-Red, SAVI, EVI) rejected',
-          'Known-answer models: Prithvi encoders trained so a linear head must compute each of the 15 ratios; every planted head recovered in every run across four widths and three seeds, after retraining the 600M controls for longer',
-          'Untrained-copy nulls: five random-weight copies per architecture, every layer, every pair; the pre-registered cutoff is 0.9 x the best untrained residual',
-          'A pair counts as testable only if its known-answer model clears that cutoff, so a failure cannot be mistaken for absence'
-        ]
-      },
-      {
-        heading: 'What the evidence supports',
-        body: 'Ratio-like, brightness-invariant structure is linearly recoverable from Prithvi at a level untrained networks never reach: in all 90 model-by-pair cells the best trained layer beats every untrained measurement, and 89 of the 90 verdicts read "present". The most robust pair is not a named index. Blue-Red is claimable at every layer under the strictest cutoff in five of the six architectures, while NDVI, which a probe predicts more accurately (R² 0.95 against 0.69), loses layers as the cutoff tightens. Raw reflectance gives a linear readout only 0.48 R² for NDVI against 0.95 from Prithvi, and the strongest readouts sit in the first few layers.',
-        bullets: [
-          '688 of 1,590 layer-pair evaluations pass all five claim criteria (residual, direction, margin, held-out R² of at least 0.5, certified control)',
-          'Real image pairs with no perturbation at all: the trained model beats the best untrained copy in 71 of 75 cells, with a median advantage of 1.8x that grows from 1.2x in the tiny model to 2.2x at 600M',
-          'Neuron census: 28 strict ratio-type neurons in the trained model against 0 in every untrained copy, mostly visible-band pairs, and no NDVI neuron in any model',
-          'Layer counts are soft: they shift with the cutoff, so the existence of the structure and the number of layers are reported separately'
-        ],
-        images: [
-          {
-            src: '/images/projects/spectral-index-eo/fig3_per_pair_300m.png',
-            alt: 'Per-pair ratio residual by layer for Prithvi 300M-TL',
-            caption:
-              'Ratio residual of each named index\'s linear readout by layer in 300M-TL (lower is more ratio-like). Grey: untrained copies; orange: planted control; line: pre-registered cutoff.',
-            plate: true
-          },
-          {
-            src: '/images/projects/spectral-index-eo/claimable_layers.png',
-            alt: 'Grid of which band pairs clear the full claim gate at each layer, for 300M-TL and 600M-TL',
-            caption:
-              'Every pair against every layer, filled where all five claim criteria hold at once. Blue-Red, which has no standard name, is the only pair filled end to end in both models, and four unnamed pairs outrank NBR, NBR2 and NDMI. Asterisks mark the seven pairs humans named.',
-            plate: true
-          }
-        ]
-      },
-      {
-        heading: 'What a single neuron looks like',
-        body: 'Readouts are fitted, so a sceptic can always argue the ratio behaviour came from the fitting rather than the model. Individual neurons remove that objection, because nothing is fitted to them at all.\n\nScoring every neuron at nine depths of 300M-TL finds 28 that pass the strict battery, against zero in each of three untrained copies, and 12 of the 28 sit at layer 0. Rescored on more than twice the data, the strongest survive and sharpen: one unit lands on the SWIR1 to SWIR2 ratio at residual 0.046, where the same unit index in an untrained copy scores 0.537 and classifies as a plain band detector. The same pair reappears as a single neuron in the smallest model at residual 0.038, which is the one result here that replicates across architectures.\n\nSeven of those units were then characterised on all 260,978 valid patches: the ground that excites them, the index that best explains them, and the shape of that response. The last of those matters more than it sounds, because a rank correlation only sees a steady rise or fall, and a unit can answer in other shapes. Pick one below.',
-        bullets: [
-          'Strict counts hold at 25 to 28 against zero across every perturbation size from 0.01 to 0.2',
-          'Visible-band pairs are nearly exclusive to the trained model: Green-Red 62 against at most 1, Blue-Green 26 against 0',
-          'There is no NDVI neuron anywhere, in any model, at any layer',
-          'Honest limits: the surviving residuals sit just under the 0.05 threshold, and one candidate flipped from pass to fail when measured on more tokens',
-          'A correction worth keeping: these units look brightness-contaminated until you measure the formulas themselves. Exact Green to Red correlates -0.82 with brightness, because green surfaces really are darker than deserts. Partial that out and the strongest unit is left with -0.000, while the unit that fails the ratio test keeps -0.52',
-          'The two directions come apart in both senses. The unit best explained by NDVI anywhere, at 76 percent of its variance, fails the ratio test; the unit with the lowest ratio residual is explained by no index measured here'
-        ],
-        figure: 'neuron-explorer'
-      },
-      {
-        heading: 'Holding up outside the pilot',
-        body: 'A result measured on five held-out sites could be a quirk of those five. So the readouts were refit and rescored on a worldwide split: 20 held-out sites spanning five continents, two years, and both growing and off seasons. Accuracy did not drop. Among cells that pass every claim criterion, the median held-out R² is 0.917, 0.916 and 0.931 for 300M-TL across the three test sets, and 0.925, 0.928 and 0.919 for 600M-TL, with the lowest value anywhere at 0.59.\n\nThe measurement itself was swept too. Every perturbation size from 0.01 to 0.2, a twentyfold range, returns the same verdict: 25 to 28 strict ratio-type neurons in the trained model against zero in every untrained copy, with Green-Red holding at 61 to 68 against at most one. Exactly one statement turned out to be step-size dependent, and it is reported as such rather than quietly dropped.',
-        bullets: [
-          'Cross-site, cross-year and cross-season: refit and rescored on 20 held-out sites over two years',
-          'Perturbation size swept across a twentyfold range with no change to the strict result',
-          'Intervals come from a cluster bootstrap that resamples whole sites, not patches, which makes them two to three times wider and far harder to fool'
-        ]
-      },
-      {
-        heading: 'The model on its own task',
-        body: 'Every other experiment probes a frozen encoder. This one runs Prithvi the way it was actually trained: encoder and decoder together, random patches hidden, the missing reflectance predicted, scored only on the hidden patches and converted back into physical units.\n\nAt the 75 percent masking ratio used in pretraining, 300M-TL reconstructs held-out tiles with an NDVI mean absolute error of 0.119 and a red-band R² of 0.43, while 600M-TL reaches 0.095. Drop the mask to 25 percent and the NDVI error falls to 0.058. A randomly initialised copy, given identical tiles and an identical mask, returns an NDVI error of 0.43 and a red-band R² near -21. That gap is the one every interpretability claim here is measured against.',
-        images: [
-          {
-            src: '/images/projects/spectral-index-eo/reconstruction.jpg',
-            alt: 'Three held-out satellite tiles shown as truth, 75 percent masked input, reconstruction, and NDVI error',
-            caption:
-              'Prithvi 300M-TL on its own pretraining task, on sites it never saw during this study. Three quarters of each tile is hidden and the model fills it back in. Field boundaries, burn scars and centre-pivot circles return in roughly the right place; the error map shows where NDVI is recovered well and where edges are smoothed away.',
-            plate: true
-          }
-        ]
-      },
-      {
-        heading: 'What it does not show',
-        body: 'The causal tests are where the claim stops. Removing a fitted direction costs far more downstream accuracy than removing a random one (0.3 to 1.1 R² against about zero over 4,200 random ablations), and swapping a direction between patches moves a downstream readout 15 to 50 percent of the way to the donor value against 1 to 2 percent for random directions. But the pre-registered pair-specificity test passes in only 57 of 180 cells, and the interchange reaches its target threshold in 10 of 285. The directions look like a shared, entangled basis rather than fifteen separate ratio computations.',
-        bullets: [
-          'The evidence stops short of showing that Prithvi computes any specific named index, or that it implements a division anywhere',
-          'Likely account: a compact set of brightness-normalised spectral factors from which all 15 ratios are linearly recoverable',
-          'Layer-normalisation can supply partial brightness invariance for free, which is why untrained baselines carry so much of the argument',
-          'A dedicated branch reproduced every causal result without sparse autoencoders, confirming they are not required for this analysis; across seeds the dictionaries also recovered different features',
-          'Open: downstream task heads under illumination shift, and other model families (SatMAE, SpectralGPT, CROMA)'
-        ],
-        images: [
-          {
-            src: '/images/projects/spectral-index-eo/fig4_causal.png',
-            alt: 'Change in held-out R² after ablating each index direction, read at two later layers',
-            caption:
-              'Change in held-out R², in percentage points, after removing each index direction from the token stream. The strong effects run down the diagonal, but they spill across pairs, which is the entanglement the specificity test catches. The worst of twenty random directions stays near zero.',
-            plate: true
-          }
-        ]
-      },
-      {
-        heading: 'Running it',
-        body: 'The study is 11,274 HLS tiles from 100 sites, roughly 6.5 GB, and about 120 GPU jobs on a Slurm cluster.',
-        bullets: [
-          '11,274 tiles, 100 sites, 20 held out, two years, growing and off seasons, cloud and snow screened by the Fmask quality layer',
-          'Race-free task claiming by directory creation, with declared data dependencies and automatic retries',
-          'Pre-flight validation of every queued command against its own argument parser',
-          'A parallel branch reproduces the entire pipeline without sparse autoencoders, to test directly whether they were needed'
-        ]
-      }
-    ],
+    sections: [],
     links: [
       {
         label: 'Code and experiment log',

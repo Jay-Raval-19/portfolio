@@ -68,7 +68,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="overflow-x-hidden bg-[var(--bg)] font-body text-[var(--fg)] antialiased">
+      <body className="overflow-x-clip bg-[var(--bg)] font-body text-[var(--fg)] antialiased">
         <ThemeProvider>
           <Animations>
             <Header />

@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import ProjectDetail from '@/components/jay/ProjectDetail';
+import SpecPage from '@/components/jay/spec/SpecPage';
 import { projectDetails, getProjectDetail } from '@/lib/projectDetails';
 import { defaultProjects } from '@/lib/projectMeta';
 
@@ -42,5 +43,6 @@ export default async function ProjectDetailPage({
   if (external?.externalUrl) redirect(external.externalUrl);
   const project = getProjectDetail(slug);
   if (!project) notFound();
+  if (slug === 'spectral-index-eo') return <SpecPage />;
   return <ProjectDetail project={project} />;
 }

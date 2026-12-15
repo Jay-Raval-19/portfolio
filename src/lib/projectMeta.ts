@@ -153,9 +153,9 @@ export const defaultProjects: Project[] = [
     title: 'Spectral Index - EO Model',
     kicker: 'research · 2026',
     description:
-      'Do Earth-observation foundation models compute spectral indices or only make them decodable? A pre-registered test across all 15 band-pair ratios and six Prithvi-EO-2.0 variants.',
+      'Do Earth-observation foundation models compute spectral indices? Screening 98,304 Prithvi-EO-2.0 neurons finds 228 local ratio-like candidates; none of 919 tested passes twofold scaling, and the last layer holds a position code.',
     tags: ['PyTorch', 'Prithvi-EO-2.0', 'Interpretability', 'Remote Sensing'],
-    date: 'Sep - Oct 2026',
+    date: 'Sep - Dec 2026',
     theme: 'emerald',
     pattern: 'grid',
     size: 'medium',
